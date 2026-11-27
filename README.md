@@ -1,56 +1,98 @@
-# Welcome to your Expo app 👋
+# The Outfit Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil de comercio electrónico para **The Outfit**, desarrollada con **React Native**, **Expo** y **Firebase**. Permite explorar el catálogo de prendas para mujer y hombre, buscar productos en tiempo real, filtrar por categorías/tallas/colores, gestionar favoritos, administrar la cesta de compras, realizar pedidos e iniciar sesión con correo electrónico o Google.
 
-## Get started
+---
 
-1. Install dependencies
+## Descarga directa (APK para Android)
 
-   ```bash
-   npm install
-   ```
+Puedes descargar e instalar directamente el APK compilado de la aplicación en cualquier dispositivo Android desde el siguiente enlace:
 
-2. Start the app
+- **Descargar APK:** https://expo.dev/artifacts/eas/l0cKe078fe9GjZ3arhHTLXgXNKabdBxqtGA1bj3lfaM.apk
 
-   ```bash
-   npx expo start
-   ```
+> **Nota de instalación:** Abre el enlace desde tu dispositivo Android, descarga el archivo `.apk` y ábrelo para instalarlo (acepta el permiso de *Instalar aplicaciones desconocidas* si el sistema lo solicita).
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Requisitos previos
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Antes de ejecutar el proyecto en un entorno de desarrollo local, asegúrate de tener instalado:
 
-## Get a fresh project
+- [Node.js 20 LTS o superior](https://nodejs.org/)
+- [Git](https://git-scm.com/)
+- [Android Studio](https://developer.android.com/studio) (con **Android SDK**, **Platform-Tools** y un emulador configurado o dispositivo físico con depuración USB)
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
+## Pasos para ejecutar el programa
+
+### 1. Clonar el repositorio
+
+En Windows se recomienda clonar el proyecto en una **ruta corta y sin espacios** (por ejemplo, `C:\o`) para evitar el límite de 260 caracteres durante la compilación nativa de Android:
+
+```powershell
+git clone https://github.com/jonatanooo/The-Outfit-Mobile.git C:\o
+cd C:\o
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### 2. Instalar dependencias
 
-### Other setup steps
+Instala los paquetes necesarios del proyecto:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```powershell
+npm install
+```
 
-## Learn more
+### 3. Configurar variables de entorno
 
-To learn more about developing your project with Expo, look at the following resources:
+Crea un archivo llamado `.env` en la raíz del proyecto con el identificador de cliente web para el inicio de sesión con Google:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```env
+EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID=317665000506-7nh1dr5smdo6lpevda7gao8ki859gopf.apps.googleusercontent.com
+```
 
-## Join the community
+### 4. Preparar el emulador o dispositivo Android
 
-Join our community of developers creating universal apps.
+1. Abre **Android Studio** → **Device Manager** e inicia un emulador Android (por ejemplo, **Pixel 8**), o conecta un teléfono Android físico con **Depuración por USB** activada.
+2. En tu terminal PowerShell, configura las variables de entorno de Android y el JDK incluido en Android Studio:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```powershell
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"
+$env:Path += ";$env:ANDROID_HOME\platform-tools"
+```
+
+3. Verifica que el dispositivo sea reconocido correctamente:
+
+```powershell
+adb devices
+```
+
+### 5. Compilar y ejecutar la aplicación (primera vez)
+
+Ejecuta la compilación nativa de desarrollo e instálala automáticamente en el emulador o dispositivo conectado:
+
+```powershell
+npx expo run:android
+```
+
+> **Importante:** Se utiliza `npx expo run:android` (Development Build) porque la autenticación nativa con Google requiere módulos nativos que no vienen incluidos en Expo Go. La primera compilación puede tardar algunos minutos.
+
+### 6. Iniciar el servidor en ejecuciones posteriores
+
+Una vez que la app de desarrollo ya está instalada en el emulador o dispositivo, no necesitas volver a compilar (salvo que agregues nuevas librerías nativas). Basta con iniciar el servidor Metro:
+
+```powershell
+npx expo start --dev-client
+```
+
+Con el emulador abierto, presiona la tecla `a` en la terminal para abrir la aplicación. Si solo deseas iniciar el servidor estándar de Expo, también puedes usar `npm start` o `npx expo start`.
+
+---
+
+## Documentación adicional
+
+Para consultar soluciones a errores comunes de entorno o detalles específicos de flujo, revisa la carpeta `docs/`:
+
+- `docs/MANUAL_EJECUCION.md` — Guía detallada de configuración en Windows y solución de problemas frecuentes.
+- `docs/CARRITO_Y_PAGOS.md` — Documentación del flujo de cesta, inventario y pasarela de pago.
